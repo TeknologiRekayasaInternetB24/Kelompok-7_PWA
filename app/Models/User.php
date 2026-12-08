@@ -25,6 +25,11 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasOne(Resident::class);
     }
 
+    public function spv(): HasOne
+    {
+        return $this->hasOne(Spv::class);
+    }
+
     // Hanya admin/pengurus yang boleh masuk panel Filament. Penghuni memakai aplikasi biasa.
     public function canAccessPanel(Panel $panel): bool
     {
