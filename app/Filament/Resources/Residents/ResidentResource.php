@@ -18,7 +18,13 @@ class ResidentResource extends Resource
 {
     protected static ?string $model = Resident::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?string $navigationLabel = 'Penghuni';
+
+    protected static ?string $modelLabel = 'Penghuni';
+
+    protected static ?string $pluralModelLabel = 'Penghuni';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 
     public static function form(Schema $schema): Schema
     {

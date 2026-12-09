@@ -14,20 +14,28 @@ class HabitForm
         return $schema
             ->components([
                 TextInput::make('name')
+                    ->label('Nama Amalan')
                     ->required(),
-                TextInput::make('description'),
+                TextInput::make('description')
+                    ->label('Deskripsi'),
                 Select::make('type')
-                    ->options(['boolean' => 'Boolean', 'count' => 'Count'])
+                    ->label('Tipe Isian')
+                    ->options(['boolean' => 'Ya / Tidak', 'count' => 'Angka / Hitungan'])
                     ->default('boolean')
                     ->required(),
-                TextInput::make('unit'),
+                TextInput::make('unit')
+                    ->label('Satuan (mis. rakaat, halaman)'),
                 TextInput::make('max_value')
+                    ->label('Nilai Maksimal')
                     ->numeric(),
                 TextInput::make('sort_order')
+                    ->label('Urutan Tampil')
                     ->required()
                     ->numeric()
                     ->default(0),
                 Toggle::make('is_active')
+                    ->label('Aktif')
+                    ->default(true)
                     ->required(),
             ]);
     }

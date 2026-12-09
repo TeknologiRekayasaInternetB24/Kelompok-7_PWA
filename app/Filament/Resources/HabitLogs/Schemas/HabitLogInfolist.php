@@ -12,35 +12,25 @@ class HabitLogInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('resident.id')
-                    ->label('Resident'),
+                TextEntry::make('resident.full_name')
+                    ->label('Penghuni'),
                 TextEntry::make('habit.name')
-                    ->label('Habit'),
+                    ->label('Amalan'),
                 TextEntry::make('log_date')
+                    ->label('Tanggal')
                     ->date(),
                 TextEntry::make('value')
+                    ->label('Nilai')
                     ->numeric(),
-                TextEntry::make('habit_target_id')
-                    ->numeric()
-                    ->placeholder('-'),
-                TextEntry::make('week_start')
-                    ->date()
-                    ->placeholder('-'),
-                TextEntry::make('month_start')
-                    ->date()
-                    ->placeholder('-'),
                 IconEntry::make('is_done')
+                    ->label('Tercapai')
                     ->boolean(),
                 TextEntry::make('note')
+                    ->label('Catatan')
                     ->placeholder('-'),
                 TextEntry::make('submitted_at')
+                    ->label('Waktu Simpan')
                     ->dateTime(),
-                TextEntry::make('created_at')
-                    ->dateTime()
-                    ->placeholder('-'),
-                TextEntry::make('updated_at')
-                    ->dateTime()
-                    ->placeholder('-'),
             ]);
     }
 }

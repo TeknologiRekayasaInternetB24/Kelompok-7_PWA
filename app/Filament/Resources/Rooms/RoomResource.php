@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Rooms;
 
 use App\Filament\Resources\Rooms\Pages\CreateRoom;
-use App\Filament\Resources\Rooms\Pages\EditRoom;
 use App\Filament\Resources\Rooms\Pages\ListRooms;
 use App\Filament\Resources\Rooms\Schemas\RoomForm;
 use App\Filament\Resources\Rooms\Tables\RoomsTable;
@@ -13,12 +12,40 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 
 class RoomResource extends Resource
 {
     protected static ?string $model = Room::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?string $navigationLabel = 'Kamar';
+
+    protected static ?string $modelLabel = 'Kamar';
+
+    protected static ?string $pluralModelLabel = 'Kamar';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHomeModern;
+
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->withCount('activeResidents');
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return $record->residents()->count() === 0;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return false;
+    }
 
     public static function form(Schema $schema): Schema
     {
@@ -32,9 +59,7 @@ class RoomResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
     public static function getPages(): array
@@ -42,7 +67,6 @@ class RoomResource extends Resource
         return [
             'index' => ListRooms::route('/'),
             'create' => CreateRoom::route('/create'),
-            'edit' => EditRoom::route('/{record}/edit'),
         ];
     }
 }

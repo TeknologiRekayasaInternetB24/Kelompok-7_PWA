@@ -18,7 +18,13 @@ class HabitResource extends Resource
 {
     protected static ?string $model = Habit::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?string $navigationLabel = 'Amal Yaumi';
+
+    protected static ?string $modelLabel = 'Amal Yaumi';
+
+    protected static ?string $pluralModelLabel = 'Amal Yaumi';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCheckBadge;
 
     public static function form(Schema $schema): Schema
     {

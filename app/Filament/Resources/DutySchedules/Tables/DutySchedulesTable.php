@@ -2,9 +2,6 @@
 
 namespace App\Filament\Resources\DutySchedules\Tables;
 
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -13,39 +10,38 @@ class DutySchedulesTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultSort('duty_date', 'desc')
             ->columns([
-                TextColumn::make('resident.id')
-                    ->searchable(),
-                TextColumn::make('duty_task_id')
-                    ->numeric()
-                    ->sortable(),
                 TextColumn::make('duty_date')
+                    ->label('Tanggal')
                     ->date()
                     ->sortable(),
-                TextColumn::make('status')
-                    ->badge(),
-                TextColumn::make('completed_at')
-                    ->dateTime()
+                TextColumn::make('resident.full_name')
+                    ->label('Penghuni')
+                    ->searchable()
                     ->sortable(),
-                TextColumn::make('created_at')
+                TextColumn::make('resident.room.room_number')
+                    ->label('Kamar')
+                    ->placeholder('-'),
+                TextColumn::make('task.name')
+                    ->label('Tugas Piket')
+                    ->searchable(),
+                TextColumn::make('status')
+                    ->label('Status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'selesai' => 'success',
+                        'terlewat' => 'danger',
+                        default => 'warning',
+                    }),
+                TextColumn::make('completed_at')
+                    ->label('Waktu Lapor')
                     ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->placeholder('-')
+                    ->sortable(),
             ])
-            ->filters([
-                //
-            ])
-            ->recordActions([
-                EditAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->filters([])
+            ->recordActions([])
+            ->toolbarActions([]);
     }
 }

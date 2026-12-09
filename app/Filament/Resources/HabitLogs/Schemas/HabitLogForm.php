@@ -16,25 +16,30 @@ class HabitLogForm
         return $schema
             ->components([
                 Select::make('resident_id')
-                    ->relationship('resident', 'id')
+                    ->label('Penghuni')
+                    ->relationship('resident', 'full_name')
+                    ->searchable()
+                    ->preload()
                     ->required(),
                 Select::make('habit_id')
+                    ->label('Amalan')
                     ->relationship('habit', 'name')
                     ->required(),
                 DatePicker::make('log_date')
+                    ->label('Tanggal')
                     ->required(),
                 TextInput::make('value')
+                    ->label('Nilai')
                     ->required()
                     ->numeric()
                     ->default(0.0),
-                TextInput::make('habit_target_id')
-                    ->numeric(),
-                DatePicker::make('week_start'),
-                DatePicker::make('month_start'),
                 Toggle::make('is_done')
+                    ->label('Tercapai')
                     ->required(),
-                TextInput::make('note'),
+                TextInput::make('note')
+                    ->label('Catatan'),
                 DateTimePicker::make('submitted_at')
+                    ->label('Waktu Simpan')
                     ->required(),
             ]);
     }

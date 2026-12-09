@@ -2,10 +2,8 @@
 
 namespace App\Filament\Resources\Rooms\Tables;
 
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
-use Filament\Tables\Columns\IconColumn;
+use App\Models\Room;
+use Filament\Actions\DeleteAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -14,35 +12,38 @@ class RoomsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultSort('room_number')
             ->columns([
                 TextColumn::make('room_number')
-                    ->searchable(),
-                TextColumn::make('capacity')
+                    ->label('Nomor Kamar')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('active_residents_count')
+                    ->label('Terisi')
                     ->numeric()
                     ->sortable(),
-                IconColumn::make('is_under_maintenance')
-                    ->boolean(),
+                TextColumn::make('capacity')
+                    ->label('Kapasitas')
+                    ->numeric()
+                    ->sortable(),
+                TextColumn::make('availability')
+                    ->label('Status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'tersedia' => 'success',
+                        'penuh' => 'warning',
+                        default => 'danger',
+                    }),
                 TextColumn::make('notes')
+                    ->label('Catatan')
+                    ->placeholder('-')
                     ->searchable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
-            ->filters([
-                //
-            ])
+            ->filters([])
             ->recordActions([
-                EditAction::make(),
+                DeleteAction::make()
+                    ->visible(fn (Room $record): bool => $record->residents()->count() === 0),
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->toolbarActions([]);
     }
 }

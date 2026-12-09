@@ -18,7 +18,13 @@ class DutyTaskResource extends Resource
 {
     protected static ?string $model = DutyTask::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?string $navigationLabel = 'Tugas Piket';
+
+    protected static ?string $modelLabel = 'Tugas Piket';
+
+    protected static ?string $pluralModelLabel = 'Tugas Piket';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
 
     public static function form(Schema $schema): Schema
     {

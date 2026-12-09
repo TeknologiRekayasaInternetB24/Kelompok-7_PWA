@@ -16,21 +16,27 @@ class DutyTasksTable
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->label('Nama Tugas Piket')
                     ->searchable(),
+                TextColumn::make('description')
+                    ->label('Deskripsi / SOP')
+                    ->limit(50)
+                    ->placeholder('-'),
                 IconColumn::make('is_active')
+                    ->label('Aktif')
                     ->boolean(),
                 TextColumn::make('created_at')
+                    ->label('Dibuat')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
+                    ->label('Diperbarui')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
-            ->filters([
-                //
-            ])
+            ->filters([])
             ->recordActions([
                 EditAction::make(),
             ])

@@ -18,7 +18,13 @@ class ActivityResource extends Resource
 {
     protected static ?string $model = Activity::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?string $navigationLabel = 'Kegiatan Asrama';
+
+    protected static ?string $modelLabel = 'Kegiatan';
+
+    protected static ?string $pluralModelLabel = 'Kegiatan Asrama';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
 
     public static function form(Schema $schema): Schema
     {

@@ -14,35 +14,47 @@ class HabitsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultSort('sort_order')
             ->columns([
+                TextColumn::make('sort_order')
+                    ->label('Urutan')
+                    ->numeric()
+                    ->sortable(),
                 TextColumn::make('name')
+                    ->label('Nama Amalan')
                     ->searchable(),
                 TextColumn::make('description')
+                    ->label('Deskripsi')
+                    ->placeholder('-')
                     ->searchable(),
                 TextColumn::make('type')
-                    ->badge(),
+                    ->label('Tipe')
+                    ->badge()
+                    ->formatStateUsing(fn (string $state): string => $state === 'count' ? 'Angka' : 'Ya/Tidak'),
                 TextColumn::make('unit')
+                    ->label('Satuan')
+                    ->placeholder('-')
                     ->searchable(),
                 TextColumn::make('max_value')
+                    ->label('Maks.')
                     ->numeric()
-                    ->sortable(),
-                TextColumn::make('sort_order')
-                    ->numeric()
+                    ->placeholder('-')
                     ->sortable(),
                 IconColumn::make('is_active')
+                    ->label('Aktif')
                     ->boolean(),
                 TextColumn::make('created_at')
+                    ->label('Dibuat')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
+                    ->label('Diperbarui')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
-            ->filters([
-                //
-            ])
+            ->filters([])
             ->recordActions([
                 EditAction::make(),
             ])

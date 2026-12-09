@@ -15,45 +15,46 @@ class HabitLogsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultSort('log_date', 'desc')
             ->columns([
-                TextColumn::make('resident.id')
-                    ->searchable(),
-                TextColumn::make('habit.name')
-                    ->searchable(),
                 TextColumn::make('log_date')
+                    ->label('Tanggal')
                     ->date()
                     ->sortable(),
+                TextColumn::make('resident.full_name')
+                    ->label('Penghuni')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('habit.name')
+                    ->label('Amalan')
+                    ->searchable(),
                 TextColumn::make('value')
+                    ->label('Nilai')
                     ->numeric()
-                    ->sortable(),
-                TextColumn::make('habit_target_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('week_start')
-                    ->date()
-                    ->sortable(),
-                TextColumn::make('month_start')
-                    ->date()
                     ->sortable(),
                 IconColumn::make('is_done')
+                    ->label('Tercapai')
                     ->boolean(),
                 TextColumn::make('note')
+                    ->label('Catatan')
+                    ->placeholder('-')
                     ->searchable(),
                 TextColumn::make('submitted_at')
+                    ->label('Waktu Simpan')
                     ->dateTime()
                     ->sortable(),
                 TextColumn::make('created_at')
+                    ->label('Dibuat')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
+                    ->label('Diperbarui')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
-            ->filters([
-                //
-            ])
+            ->filters([])
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),

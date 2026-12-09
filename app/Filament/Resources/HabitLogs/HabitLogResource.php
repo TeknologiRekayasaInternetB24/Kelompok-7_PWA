@@ -20,7 +20,13 @@ class HabitLogResource extends Resource
 {
     protected static ?string $model = HabitLog::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?string $navigationLabel = 'Catatan Amal Yaumi';
+
+    protected static ?string $modelLabel = 'Catatan Amal Yaumi';
+
+    protected static ?string $pluralModelLabel = 'Catatan Amal Yaumi';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentCheck;
 
     public static function form(Schema $schema): Schema
     {

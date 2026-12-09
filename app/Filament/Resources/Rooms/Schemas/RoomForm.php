@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Rooms\Schemas;
 
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 
 class RoomForm
@@ -13,14 +12,20 @@ class RoomForm
         return $schema
             ->components([
                 TextInput::make('room_number')
-                    ->required(),
+                    ->label('Nomor Kamar')
+                    ->required()
+                    ->maxLength(20)
+                    ->unique(ignoreRecord: true),
                 TextInput::make('capacity')
+                    ->label('Kapasitas Awal')
                     ->required()
                     ->numeric()
+                    ->minValue(1)
+                    ->maxValue(50)
                     ->default(2),
-                Toggle::make('is_under_maintenance')
-                    ->required(),
-                TextInput::make('notes'),
+                TextInput::make('notes')
+                    ->label('Catatan (Opsional)')
+                    ->maxLength(255),
             ]);
     }
 }
