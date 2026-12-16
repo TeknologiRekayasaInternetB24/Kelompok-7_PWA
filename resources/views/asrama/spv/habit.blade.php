@@ -12,6 +12,23 @@
         <x-asrama.badge :tone="$h->is_active ? 'ok' : 'neutral'">{{ $h->is_active ? 'Aktif' : 'Nonaktif' }}</x-asrama.badge><span class="material-symbols-outlined">expand_more</span>
       </summary>
       <div class="pt-3 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2 rounded-xl bg-surface-container-low px-3 py-2">
+          <span class="text-body-sm text-on-surface-variant">Posisi urutan saat ini: <b>#{{ $h->sort_order }}</b></span>
+          <div class="flex items-center gap-1.5">
+            <form method="POST" action="{{ route('spv.habit.move', $h) }}">@csrf
+              <input type="hidden" name="direction" value="up">
+              <button type="submit" @disabled($loop->first) aria-label="Geser naik {{ $h->name }}" class="h-9 px-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-sm flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]">arrow_upward</span>Naik
+              </button>
+            </form>
+            <form method="POST" action="{{ route('spv.habit.move', $h) }}">@csrf
+              <input type="hidden" name="direction" value="down">
+              <button type="submit" @disabled($loop->last) aria-label="Geser turun {{ $h->name }}" class="h-9 px-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-sm flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]">arrow_downward</span>Turun
+              </button>
+            </form>
+          </div>
+        </div>
         <form method="POST" action="{{ route('spv.habit.update', $h) }}" class="grid gap-3 md:grid-cols-2">@csrf @method('PUT')
           @include('asrama.spv.partials.habit-fields', ['h' => $h])
           <x-asrama.button type="submit" data-loading icon="save" class="md:col-span-2">Simpan habit</x-asrama.button></form>

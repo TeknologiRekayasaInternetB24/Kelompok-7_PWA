@@ -6,7 +6,10 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class UploadBuktiRequest extends FormRequest
 {
-    public function authorize(): bool { return true; }
+    public function authorize(): bool
+    {
+        return true;
+    }
 
     public function rules(): array
     {
@@ -16,6 +19,7 @@ class UploadBuktiRequest extends FormRequest
             'tokens' => ['required', 'array', 'min:2', 'max:4'],
             'tokens.*' => ['required', 'string', 'size:64'],
             'captured_at' => ['nullable', 'date'],
+            'note' => ['nullable', 'string', 'max:255'],
             'lat' => ['nullable', 'numeric', 'between:-90,90'],
             'lng' => ['nullable', 'numeric', 'between:-180,180'],
         ];

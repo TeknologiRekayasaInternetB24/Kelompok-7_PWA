@@ -35,7 +35,7 @@
       <div class="flex items-center gap-3 p-2.5 rounded-xl bg-surface-container-low">
         <div class="w-9 h-9 shrink-0 rounded-full bg-primary-container text-white flex items-center justify-center text-label-sm">{{ Str::of($p->resident->full_name)->explode(' ')->take(2)->map(fn($w)=>Str::upper(Str::substr($w,0,1)))->implode('') }}</div>
         <div class="min-w-0 flex-1"><p class="text-label-lg truncate">{{ $p->resident->full_name }}</p><p class="text-body-sm text-on-surface-variant truncate">{{ $p->task->name }}</p></div>
-        <x-asrama.badge :tone="$p->status === 'selesai' ? 'ok' : ($p->status === 'terlewat' ? 'bad' : 'warn')">{{ ['selesai'=>'Sudah','terlewat'=>'Terlewat','dijadwalkan'=>'Belum'][$p->status] }}</x-asrama.badge>
+        <x-asrama.badge :tone="$p->verificationTone()">{{ $p->verificationLabel() }}</x-asrama.badge>
       </div>
     @empty
       <x-asrama.empty icon="event_busy" title="Tidak ada jadwal piket hari ini"/>

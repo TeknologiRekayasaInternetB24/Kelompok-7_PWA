@@ -8,38 +8,82 @@ use App\Models\Habit;
 use App\Models\HabitTarget;
 use App\Services\Asrama\HabitRecap;
 use App\Support\Asrama\Wib;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class HabitSettingController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $today = Wib::today();
+        $habits = Habit::with(['targets' => fn ($q) => $q->orderByDesc('effective_from')])
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
 
         return view('asrama.spv.habit', [
-            'habits' => Habit::with(['targets' => fn ($q) => $q->orderByDesc('effective_from')])->orderBy('sort_order')->orderBy('id')->get(),
+            'habits' => $habits,
+            'nextSortOrder' => $habits->count() + 1,
             'activeTargetIds' => HabitRecap::targetsOn($today)->pluck('id')->all(),
             'todayDate' => $today->toDateString(),
         ]);
     }
 
-    public function store(HabitRequest $request)
+    public function store(HabitRequest $request): RedirectResponse
     {
-        Habit::create($request->safe()->only(['name', 'description', 'type', 'unit', 'max_value']) + [
-            'sort_order' => $request->integer('sort_order'), 'is_active' => $request->boolean('is_active', true),
-        ]);
+        DB::transaction(function () use ($request): void {
+            $nextOrder = ((int) Habit::max('sort_order')) + 1;
+            $habit = Habit::create($request->safe()->only(['name', 'description', 'type', 'unit', 'max_value']) + [
+                'sort_order' => $nextOrder,
+                'is_active' => $request->boolean('is_active', true),
+            ]);
+
+            Habit::placeAtOrder(
+                $habit,
+                $request->filled('sort_order') ? $request->integer('sort_order') : null,
+            );
+        });
 
         return back()->with('toast', 'Habit ditambahkan. Atur target agar tuntas dihitung.');
     }
 
-    public function update(HabitRequest $request, Habit $habit)
+    public function update(HabitRequest $request, Habit $habit): RedirectResponse
     {
-        $habit->update($request->safe()->only(['name', 'description', 'type', 'unit', 'max_value']) + [
-            'sort_order' => $request->integer('sort_order'), 'is_active' => $request->boolean('is_active'),
-        ]);
+        DB::transaction(function () use ($request, $habit): void {
+            $habit->update($request->safe()->only(['name', 'description', 'type', 'unit', 'max_value']) + [
+                'is_active' => $request->boolean('is_active'),
+            ]);
+
+            Habit::placeAtOrder(
+                $habit,
+                $request->filled('sort_order') ? $request->integer('sort_order') : null,
+            );
+        });
 
         return back()->with('toast', 'Habit diperbarui.');
+    }
+
+    public function move(Request $request, Habit $habit): RedirectResponse
+    {
+        $data = $request->validate([
+            'direction' => ['required', 'in:up,down'],
+        ]);
+
+        DB::transaction(function () use ($habit, $data): void {
+            $all = Habit::query()->orderBy('sort_order')->orderBy('id')->lockForUpdate()->get();
+            $currentIndex = $all->search(fn (Habit $item): bool => $item->id === $habit->id);
+            $currentPosition = $currentIndex !== false ? $currentIndex + 1 : 1;
+            $desiredOrder = $data['direction'] === 'up'
+                ? max(1, $currentPosition - 1)
+                : min($all->count(), $currentPosition + 1);
+
+            Habit::placeAtOrder($habit, $desiredOrder);
+        });
+
+        return back()->with('toast', 'Urutan habit diperbarui.');
     }
 
     public function target(Request $request, Habit $habit)

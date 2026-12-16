@@ -40,6 +40,8 @@ Route::middleware(EnsureRole::class.':pengurus')->prefix('spv')->name('spv.')->g
     Route::get('/rekap/export', [RecapController::class, 'export'])->name('rekap.export');
     Route::get('/rekap/{resident}', [RecapController::class, 'show'])->name('rekap.show');
     Route::get('/verifikasi', [VerifyController::class, 'index'])->name('verifikasi');
+    Route::post('/verifikasi/{schedule}/setujui', [VerifyController::class, 'approve'])->name('verifikasi.approve');
+    Route::post('/verifikasi/{schedule}/tolak', [VerifyController::class, 'reject'])->name('verifikasi.reject');
     Route::get('/jadwal', [ScheduleController::class, 'index'])->name('jadwal');
     Route::post('/jadwal', [ScheduleController::class, 'store'])->name('jadwal.store');
     Route::put('/jadwal/{schedule}', [ScheduleController::class, 'update'])->name('jadwal.update');
@@ -59,6 +61,7 @@ Route::middleware(EnsureRole::class.':pengurus')->prefix('spv')->name('spv.')->g
     Route::get('/habit', [HabitSettingController::class, 'index'])->name('habit');
     Route::post('/habit', [HabitSettingController::class, 'store'])->name('habit.store');
     Route::put('/habit/{habit}', [HabitSettingController::class, 'update'])->name('habit.update');
+    Route::post('/habit/{habit}/geser', [HabitSettingController::class, 'move'])->name('habit.move');
     Route::post('/habit/{habit}/target', [HabitSettingController::class, 'target'])->name('habit.target');
     Route::put('/habit/{habit}/target/{target}', [HabitSettingController::class, 'updateTarget'])->name('habit.target.update');
     Route::delete('/habit/{habit}/target/{target}', [HabitSettingController::class, 'destroyTarget'])->name('habit.target.destroy');

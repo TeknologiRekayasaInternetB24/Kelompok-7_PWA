@@ -78,6 +78,8 @@
       const fd = new FormData();
       photos.forEach((p, i) => { fd.append('photos[]', p.blob, 'bukti-' + i + '.jpg'); fd.append('tokens[]', tj.tokens[i]); });
       fd.append('captured_at', new Date().toISOString());
+      const noteEl = $('cam-note');
+      if (noteEl && noteEl.value.trim() !== '') fd.append('note', noteEl.value.trim());
       const r = await fetch(root.dataset.storeUrl, { method: 'POST', headers: H, body: fd, credentials: 'same-origin' });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.message || (j.errors ? Object.values(j.errors).flat()[0] : 'Gagal mengirim bukti.'));

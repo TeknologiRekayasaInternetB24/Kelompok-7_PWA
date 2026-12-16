@@ -14,7 +14,7 @@
       <details class="rounded-xl bg-surface-container-low px-3">
         <summary class="min-h-14 flex items-center gap-2 cursor-pointer list-none">
           <div class="flex-1 min-w-0"><p class="text-label-lg truncate">{{ $s->resident->full_name }}</p><p class="text-body-sm text-on-surface-variant truncate">{{ $s->task->name }}</p></div>
-          <x-asrama.badge :tone="['selesai'=>'ok','terlewat'=>'bad','dijadwalkan'=>'warn'][$s->status]">{{ ['selesai'=>'Terkirim','terlewat'=>'Terlewat','dijadwalkan'=>'Dijadwalkan'][$s->status] }}</x-asrama.badge>
+          <x-asrama.badge :tone="$s->verificationTone()">{{ $s->verificationLabel() }}</x-asrama.badge>
           <span class="material-symbols-outlined">expand_more</span></summary>
         <div class="pb-3 flex flex-col gap-2">
           <form method="POST" action="{{ route('spv.jadwal.update', $s) }}" class="grid gap-2">@csrf @method('PUT')

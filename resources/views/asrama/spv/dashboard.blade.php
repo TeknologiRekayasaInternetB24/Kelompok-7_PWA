@@ -14,7 +14,7 @@
   @php $stats = [
     ['Kepatuhan hari ini', $compliance.'%', 'trending_up', 'bg-primary-container text-white'],
     ['Belum isi habit', $belumHabit->count(), 'person_search', 'bg-tertiary-fixed text-on-tertiary-fixed-variant'],
-    ['Laporan menunggu verifikasi', 'Belum tersedia', 'hourglass_top', 'bg-surface-container-lowest text-on-surface-variant'],
+    ['Laporan menunggu verifikasi', $pendingVerifications ?? 0, 'hourglass_top', 'bg-surface-container-lowest text-primary-container'],
     ['Piket hari ini', $piket->count(), 'cleaning_services', 'bg-secondary-fixed text-on-secondary-fixed'],
   ]; @endphp
   @foreach($stats as [$l,$v,$i,$c])
@@ -53,7 +53,7 @@
   <x-asrama.card title="Piket Hari Ini" icon="cleaning_services">
     @forelse($piket as $p)
       <div class="flex items-center gap-2 py-1.5"><div class="flex-1 min-w-0"><p class="text-label-lg truncate">{{ $p->resident->full_name }}</p><p class="text-body-sm text-on-surface-variant truncate">{{ $p->task->name }} · {{ $p->photos->count() }} foto</p></div>
-        <x-asrama.badge :tone="['selesai'=>'ok','terlewat'=>'bad','dijadwalkan'=>'warn'][$p->status]">{{ ['selesai'=>'Terkirim','terlewat'=>'Terlewat','dijadwalkan'=>'Belum'][$p->status] }}</x-asrama.badge></div>
+        <x-asrama.badge :tone="$p->verificationTone()">{{ $p->verificationLabel() }}</x-asrama.badge></div>
     @empty <x-asrama.empty icon="event_busy" title="Tidak ada jadwal piket hari ini"/> @endforelse
   </x-asrama.card>
 </div>

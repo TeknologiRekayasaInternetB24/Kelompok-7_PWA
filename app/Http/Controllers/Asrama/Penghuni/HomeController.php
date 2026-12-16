@@ -26,7 +26,7 @@ class HomeController extends Controller
             ->orderBy('full_name')->get();
 
         $piketHariIni = DutySchedule::with(['resident', 'task'])->whereDate('duty_date', $todayStr)->orderBy('id')->get();
-        $belumPiket = $piketHariIni->where('status', 'dijadwalkan');
+        $belumPiket = $piketHariIni->filter(fn (DutySchedule $p): bool => $p->status === 'dijadwalkan' || $p->verification_status === 'ditolak');
 
         $week = $resident ? HabitRecap::unmet($resident->id, $today->copy()->startOfWeek(), $today) : collect();
         $month = $resident ? HabitRecap::unmet($resident->id, $today->copy()->startOfMonth(), $today) : collect();

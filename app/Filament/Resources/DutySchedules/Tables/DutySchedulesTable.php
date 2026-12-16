@@ -34,6 +34,16 @@ class DutySchedulesTable
                         'terlewat' => 'danger',
                         default => 'warning',
                     }),
+                TextColumn::make('verification_label')
+                    ->label('Verifikasi SPV')
+                    ->state(fn ($record): string => $record->verificationLabel())
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'Disetujui' => 'success',
+                        'Ditolak', 'Terlewat' => 'danger',
+                        'Menunggu Verifikasi' => 'warning',
+                        default => 'gray',
+                    }),
                 TextColumn::make('completed_at')
                     ->label('Waktu Lapor')
                     ->dateTime()

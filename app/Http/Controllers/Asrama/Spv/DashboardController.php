@@ -58,6 +58,7 @@ class DashboardController extends Controller
         return view('asrama.spv.dashboard', [
             'today' => $today, 'active' => $active, 'filledToday' => $filledToday, 'belumHabit' => $belumHabit,
             'piket' => $piket, 'compliance' => $pct($filledToday, 1),
+            'pendingVerifications' => DutySchedule::pendingVerification()->count(),
             'pendingResets' => PasswordResetRequest::pending()->count(),
             'charts' => ['Harian' => $daily, 'Mingguan' => $weekly, 'Bulanan' => $monthly],
         ]);
